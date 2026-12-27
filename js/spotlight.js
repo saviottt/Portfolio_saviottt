@@ -77,7 +77,7 @@ window.Spotlight = {
           icon: '💡',
           name: skill,
           sub: cat,
-          action: () => window.WM?.open('about'),
+          action: () => window.WM?.open('projects'),
         });
       });
     });

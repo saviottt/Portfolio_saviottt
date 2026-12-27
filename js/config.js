@@ -14,7 +14,7 @@ const CONFIG = {
     degree: "B.Tech Information Technology",
     location: "Kerala, India",
     bio: "Passionate about Linux, Cloud Computing, Automation, and Software Development. Building the future one commit at a time.",
-    avatar: "assets/images/avatar.svg", // Replace with your photo
+    avatar: "",
     email: "donsavio1one@gmail.com",
   },
 
@@ -137,7 +137,6 @@ const CONFIG = {
     { id: "github",    name: "GitHub",       icon: "github",    emoji: "🐙" },
     { id: "projects",  name: "Projects",     icon: "projects",  emoji: "🚀" },
     { id: "resume",    name: "Resume",       icon: "resume",    emoji: "📄" },
-    { id: "about",     name: "About Me",     icon: "about",     emoji: "👤" },
     { id: "contact",   name: "Contact",      icon: "contact",   emoji: "✉️" },
     { id: "trash",     name: "Trash",        icon: "trash",     emoji: "🗑️" },
     { id: "launchpad", name: "Applications", icon: "launchpad", emoji: "⊞" },

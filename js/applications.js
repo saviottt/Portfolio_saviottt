@@ -8,7 +8,6 @@
 // ─── App window size configs ─────────────────────────────────────────────────
 window.APP_CONFIGS = {
   finder:   { title: 'Files',    width: 820, height: 560 },
-  about:    { title: 'About Me', width: 680, height: 620 },
   projects: { title: 'Projects', width: 760, height: 640 },
   terminal: { title: 'Terminal', width: 700, height: 460 },
   vscode:   { title: 'Visual Studio Code', width: 900, height: 600 },
@@ -21,7 +20,6 @@ window.APP_CONFIGS = {
 // ─── Dispatch table: appId → render function ─────────────────────────────────
 const RENDERERS = {
   finder:   renderFinder,
-  about:    renderAbout,
   projects: renderProjects,
   terminal: renderTerminal,
   vscode:   renderVSCode,
@@ -43,8 +41,16 @@ window.addEventListener('app:render', ({ detail: { id, appId, el } }) => {
 });
 
 /* ════════════════════════════════════════════════════════════════════════════
-   FINDER
+   FILES (Nautilus / Yaru Icons)
    ════════════════════════════════════════════════════════════════════════════ */
+const YARU_ICONS = {
+  folderSmall: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex-shrink:0;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
+  homeSmall: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex-shrink:0;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+  pcSmall: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex-shrink:0;"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
+  githubSmall: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:block;flex-shrink:0;"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85 0 1.7.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg>`,
+  folderLarge: `<svg width="48" height="48" viewBox="0 0 64 64" fill="none" style="display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,0.45));"><path d="M6 15C6 12.2386 8.23858 10 11 10H23L28 16H53C55.7614 16 58 18.2386 58 21V49C58 51.7614 55.7614 54 53 54H11C8.23858 54 6 51.7614 6 49V15Z" fill="#c94015"/><rect x="10" y="19" width="44" height="10" rx="2" fill="#e8e6e1"/><rect x="6" y="21" width="52" height="33" rx="5" fill="#e95420"/><rect x="6" y="21" width="52" height="2" rx="1" fill="#ffffff" opacity="0.22"/></svg>`,
+};
+
 function renderFinder(el, winId) {
   const C = window.CONFIG;
   const folders = [
@@ -64,18 +70,18 @@ function renderFinder(el, winId) {
           <div class="finder-sidebar-section">
             <div class="finder-sidebar-label">Favorites</div>
             <div class="finder-sidebar-item ${currentFolder===null?'active':''}" data-home="true">
-              <span class="fi-icon">🏠</span> Home
+              <span class="fi-icon">${YARU_ICONS.homeSmall}</span> Home
             </div>
             ${folders.map((f,i) => `
               <div class="finder-sidebar-item ${currentFolder?.name===f.name?'active':''}" data-fi="${i}">
-                <span class="fi-icon">📁</span> ${f.name}
+                <span class="fi-icon">${YARU_ICONS.folderSmall}</span> ${f.name}
               </div>
             `).join('')}
           </div>
           <div class="finder-sidebar-section">
             <div class="finder-sidebar-label">Locations</div>
-            <div class="finder-sidebar-item" data-loc="mac"><span class="fi-icon">🐧</span> Savio's PC</div>
-            <div class="finder-sidebar-item" data-loc="github"><span class="fi-icon">🌐</span> GitHub</div>
+            <div class="finder-sidebar-item" data-loc="mac"><span class="fi-icon">${YARU_ICONS.pcSmall}</span> Savio's PC</div>
+            <div class="finder-sidebar-item" data-loc="github"><span class="fi-icon">${YARU_ICONS.githubSmall}</span> GitHub</div>
           </div>
         </div>
         <div class="finder-content">
@@ -188,7 +194,7 @@ function renderFinder(el, winId) {
           window.WM?.open('projects');
           if (e) e.preventDefault();
         } else if (type === 'skill' || type === 'edu') {
-          window.WM?.open('about');
+          window.WM?.open('terminal');
           if (e) e.preventDefault();
         } else if (type === 'resume') {
           window.WM?.open('resume');
@@ -249,7 +255,7 @@ function renderFinderHome(folders, viewMode, query = '') {
         </div>
         ${filtered.map(f => `
           <div class="finder-list-row" data-folder-name="${f.name}">
-            <div class="finder-list-name"><span class="file-icon">📁</span>${f.name}</div>
+            <div class="finder-list-name"><span class="file-icon">${YARU_ICONS.folderSmall}</span>${f.name}</div>
             <div class="finder-list-size">${f.items.length} items</div>
             <div class="finder-list-date">Folder</div>
           </div>
@@ -258,7 +264,7 @@ function renderFinderHome(folders, viewMode, query = '') {
   }
   return `<div class="finder-grid">${filtered.map(f => `
     <div class="finder-file" data-folder-name="${f.name}" title="Double-click to open folder">
-      <div class="finder-file-icon">📁</div>
+      <div class="finder-file-icon">${YARU_ICONS.folderLarge}</div>
       <div class="finder-file-name">${f.name}</div>
     </div>`).join('')}
   </div>`;
@@ -325,68 +331,6 @@ function renderFinderList(items) {
         `;
       }).join('')}
     </div>`;
-}
-
-/* ════════════════════════════════════════════════════════════════════════════
-   ABOUT ME
-   ════════════════════════════════════════════════════════════════════════════ */
-function renderAbout(el) {
-  const C = window.CONFIG;
-  const p = C.personal;
-  const interests = ['Linux', 'Cloud Computing', 'DevOps', 'Automation', 'Software Development', 'Open Source', 'AI/ML'];
-
-  el.classList.add('scrollable');
-  el.innerHTML = `
-    <div class="about-app selectable">
-      <div class="about-header">
-        <div class="about-avatar">👨‍💻</div>
-        <div>
-          <div class="about-name">${p.name}</div>
-          <div class="about-title">${p.title}</div>
-          <div class="about-college">${p.degree} · ${p.college}</div>
-        </div>
-      </div>
-
-      <div class="about-bio">${p.bio}</div>
-
-      <div>
-        <div class="about-section-title">Interests</div>
-        <div class="about-interests">
-          ${interests.map(i => `<span class="interest-tag">${i}</span>`).join('')}
-        </div>
-      </div>
-
-      <div>
-        <div class="about-section-title">Technical Skills</div>
-        <div class="about-skills-grid">
-          ${Object.entries(C.skills).map(([cat, skills]) => `
-            <div class="skill-category">
-              <div class="skill-cat-title">${cat}</div>
-              <div class="skill-tags">
-                ${skills.map(s => `<span class="skill-tag">${s}</span>`).join('')}
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-
-      <div>
-        <div class="about-section-title">Education</div>
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          ${C.education.map(e => `
-            <div class="edu-item">
-              <div class="edu-icon">${e.icon}</div>
-              <div>
-                <div class="edu-degree">${e.degree}</div>
-                <div class="edu-institution">${e.institution}</div>
-                <div class="edu-year">${e.year} · ${e.status}</div>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    </div>
-  `;
 }
 
 /* ════════════════════════════════════════════════════════════════════════════

@@ -56,6 +56,7 @@
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
+  font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;
   color: var(--text-primary);
@@ -148,6 +149,14 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  font-family: var(--font-mono);
+}
+
+.window-content input,
+.window-content button,
+.window-content textarea,
+.window-content select {
+  font-family: var(--font-mono);
 }
 
 .window-content.scrollable {

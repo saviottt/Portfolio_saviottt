@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <defs>
-    <linearGradient id="mailBg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#34c759"/>
-      <stop offset="100%" stop-color="#28cd41"/>
+    <linearGradient id="yaruMail" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3584e4"/>
+      <stop offset="100%" stop-color="#1c71d8"/>
+    </linearGradient>
+    <linearGradient id="envBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e8e8e8"/>
     </linearGradient>
   </defs>
-  <rect width="100" height="100" rx="22" fill="url(#mailBg)"/>
-  <!-- Envelope -->
-  <rect x="18" y="28" width="64" height="44" rx="8" fill="#ffffff"/>
-  <path d="M20 30 L50 54 L80 30" fill="none" stroke="#28cd41" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- GNOME / Yaru Mail icon -->
+  <rect x="8" y="8" width="84" height="84" rx="16" fill="url(#yaruMail)"/>
+  <rect x="20" y="30" width="60" height="40" rx="6" fill="url(#envBody)"/>
+  <path d="M22 32 L50 53 L78 32" fill="none" stroke="#1c71d8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

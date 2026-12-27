@@ -1,18 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <defs>
-    <linearGradient id="resBg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#e5e5ea"/>
+    <linearGradient id="docPaper" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fafafa"/>
+      <stop offset="100%" stop-color="#deddda"/>
     </linearGradient>
   </defs>
-  <rect width="100" height="100" rx="22" fill="#5856d6"/>
-  <!-- Document paper sheet -->
-  <path d="M26 18 L58 18 L74 34 L74 82 L26 82 Z" fill="url(#resBg)"/>
-  <!-- Folded corner -->
-  <path d="M58 18 L58 34 L74 34 Z" fill="#c7c7cc"/>
-  <!-- Text lines -->
-  <line x1="34" y1="42" x2="66" y2="42" stroke="#5856d6" stroke-width="4" stroke-linecap="round"/>
-  <line x1="34" y1="52" x2="66" y2="52" stroke="#8e8e93" stroke-width="3" stroke-linecap="round"/>
-  <line x1="34" y1="62" x2="58" y2="62" stroke="#8e8e93" stroke-width="3" stroke-linecap="round"/>
-  <line x1="34" y1="72" x2="50" y2="72" stroke="#8e8e93" stroke-width="3" stroke-linecap="round"/>
+  <!-- GNOME / Evince Document Viewer style -->
+  <path d="M18 10 L62 10 L82 30 L82 86 C82 89 79 92 76 92 L24 92 C21 92 18 89 18 86 Z" fill="url(#docPaper)"/>
+  <path d="M62 10 L62 26 C62 28 64 30 66 30 L82 30 Z" fill="#c0bfbc"/>
+  <!-- Accent banner -->
+  <rect x="28" y="38" width="44" height="6" rx="3" fill="#e95420"/>
+  <rect x="28" y="51" width="44" height="4" rx="2" fill="#77767b"/>
+  <rect x="28" y="61" width="38" height="4" rx="2" fill="#9a9996"/>
+  <rect x="28" y="71" width="30" height="4" rx="2" fill="#9a9996"/>
 </svg>
