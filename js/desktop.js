@@ -212,7 +212,7 @@ window.Desktop = {
   _handleContextAction(action) {
     switch (action) {
       case 'new-folder':
-        window.Notifications?.push('Finder', 'New Folder created on Desktop', '📁');
+        window.Notifications?.push('Files', 'New Folder created on Desktop', '📁');
         break;
       case 'wallpaper':
         this.cycleWallpaper();

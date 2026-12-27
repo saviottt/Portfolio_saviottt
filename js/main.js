@@ -66,8 +66,8 @@ document.addEventListener('DOMContentLoaded', () => {
   document.documentElement.dataset.theme = 'dark';
 
   console.log(
-    '%c🖥️  Savio OS  %c Loaded Successfully ',
-    'background:#0a84ff;color:#fff;font-weight:700;font-size:14px;padding:4px 8px;border-radius:4px 0 0 4px;',
-    'background:#30d158;color:#fff;font-weight:700;font-size:14px;padding:4px 8px;border-radius:0 4px 4px 0;'
+    '%c🐧  Savio OS (Linux)  %c Loaded Successfully ',
+    'background:#e95420;color:#fff;font-weight:700;font-size:14px;padding:4px 8px;border-radius:4px 0 0 4px;',
+    'background:#26a269;color:#fff;font-weight:700;font-size:14px;padding:4px 8px;border-radius:0 4px 4px 0;'
   );
 });

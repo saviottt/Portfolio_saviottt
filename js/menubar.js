@@ -169,7 +169,7 @@ window.Menubar = {
         window.WM?.open('finder');
         break;
       case 'new-folder':
-        window.Notifications?.push('Finder', 'New Folder created on Desktop', '📁');
+        window.Notifications?.push('Files', 'New Folder created on Desktop', '📁');
         break;
       case 'spotlight':
         window.Spotlight?.show();
@@ -249,11 +249,9 @@ window.Menubar = {
       color:#fff;transition:opacity 0.5s ease;
     `;
     screen.innerHTML = `
-      <svg width="60" height="74" viewBox="0 0 170 200" fill="#ffffff" style="margin-bottom:40px;">
-        <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.197-2.12-9.973-3.17-14.34-3.17-4.58 0-9.492 1.05-14.746 3.17-5.262 2.13-9.501 3.24-12.742 3.35-4.929.21-9.842-1.96-14.746-6.52-3.13-2.73-7.045-7.41-11.735-14.04-5.032-7.08-9.169-15.29-12.41-24.65-3.471-10.11-5.211-19.9-5.211-29.378 0-10.857 2.346-20.221 7.045-28.068 3.693-6.303 8.606-11.275 14.755-14.925 6.149-3.65 12.78-5.515 19.909-5.521 3.994 0 8.951 1.288 14.898 3.828 5.951 2.386 9.823 3.471 12.73 3.471 2.78 0 7.229-1.218 13.316-3.65 5.904-2.267 11.085-3.198 15.567-2.823 11.498.928 20.141 5.459 25.905 13.615-10.273 6.235-15.339 14.961-15.218 26.154.109 8.72 3.255 15.981 9.42 21.958 2.808 2.658 5.955 4.717 9.457 6.195-.759 2.198-1.559 4.304-2.407 6.433zM119.11 7.24c0 6.835-2.498 13.233-7.47 19.173-6.003 7.016-13.251 11.072-21.098 10.418-.099-.815-.158-1.671-.158-2.569 0-6.559 2.861-13.587 7.925-19.308 2.527-2.908 5.738-5.321 9.629-7.247 3.882-1.898 7.552-2.949 11.005-3.126.098.887.167 1.774.167 2.659z"/>
-      </svg>
+      <div style="font-size:68px;margin-bottom:28px;">🐧</div>
       <div style="width:160px;height:4px;background:rgba(255,255,255,0.2);border-radius:2px;overflow:hidden;">
-        <div style="width:0%;height:100%;background:#ffffff;border-radius:2px;animation:progressFill 1.8s ease-in-out forwards;"></div>
+        <div style="width:0%;height:100%;background:#e95420;border-radius:2px;animation:progressFill 1.8s ease-in-out forwards;"></div>
       </div>
     `;
     document.body.appendChild(screen);
@@ -262,9 +260,8 @@ window.Menubar = {
     }, 2000);
   },
 
-  // ─── About This Mac ───────────────────────────────────────────────────────
+  // ─── About System ─────────────────────────────────────────────────────────
   _showAboutMac() {
-    // Create a simple about-mac window
     const existing = document.getElementById('about-mac-modal');
     if (existing) { existing.remove(); return; }
 
@@ -272,25 +269,26 @@ window.Menubar = {
     modal.id = 'about-mac-modal';
     modal.style.cssText = `
       position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
-      z-index:99999;width:380px;
-      background:rgba(44,44,46,0.96);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);
-      border:1px solid rgba(255,255,255,0.14);border-radius:18px;
-      box-shadow:0 24px 72px rgba(0,0,0,0.6);overflow:hidden;
+      z-index:99999;width:390px;
+      background:rgba(36,36,38,0.97);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
+      border:1px solid rgba(255,255,255,0.14);border-radius:14px;
+      box-shadow:0 24px 72px rgba(0,0,0,0.65);overflow:hidden;
     `;
     modal.innerHTML = `
       <div style="padding:28px;text-align:center;">
-        <div style="font-size:72px;margin-bottom:12px;">🖥️</div>
+        <div style="font-size:64px;margin-bottom:10px;">🐧</div>
         <div style="font-size:20px;font-weight:700;color:#fff;margin-bottom:4px;">Savio OS</div>
-        <div style="font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:4px;">Version 1.0.0</div>
-        <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:20px;">macOS-inspired Portfolio</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;font-size:12px;margin-bottom:20px;background:rgba(255,255,255,0.05);border-radius:10px;padding:12px;">
-          <span style="color:rgba(255,255,255,0.4);">Developer</span><span style="color:#fff;">Don Savio Thomas</span>
-          <span style="color:rgba(255,255,255,0.4);">Browser</span><span style="color:#fff;">${navigator.userAgent.split(' ').slice(-1)[0]}</span>
-          <span style="color:rgba(255,255,255,0.4);">Platform</span><span style="color:#fff;">Web · HTML5</span>
-          <span style="color:rgba(255,255,255,0.4);">Memory</span><span style="color:#fff;">${navigator.deviceMemory || '?'} GB</span>
+        <div style="font-size:13px;color:#e95420;font-weight:600;margin-bottom:4px;">Ubuntu 24.04 LTS · GNOME 46</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.48);margin-bottom:18px;">Linux-inspired Portfolio Desktop</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;font-size:12px;margin-bottom:20px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px;">
+          <span style="color:rgba(255,255,255,0.45);">User</span><span style="color:#fff;">Don Savio Thomas</span>
+          <span style="color:rgba(255,255,255,0.45);">Kernel</span><span style="color:#fff;">Linux 6.8.0-generic</span>
+          <span style="color:rgba(255,255,255,0.45);">Desktop</span><span style="color:#fff;">GNOME / Yaru Dark</span>
+          <span style="color:rgba(255,255,255,0.45);">Shell</span><span style="color:#fff;">bash 5.2</span>
+          <span style="color:rgba(255,255,255,0.45);">Memory</span><span style="color:#fff;">${navigator.deviceMemory || '16'} GB</span>
         </div>
         <button onclick="this.closest('#about-mac-modal').remove()"
-          style="padding:8px 24px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:8px;color:#fff;font-size:13px;font-family:inherit;cursor:pointer;">
+          style="padding:8px 26px;background:#e95420;border:none;border-radius:8px;color:#fff;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;">
           Close
         </button>
       </div>

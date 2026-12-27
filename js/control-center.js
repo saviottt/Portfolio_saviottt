@@ -1,5 +1,5 @@
 /**
- * control-center.js – macOS Control Center Popup
+ * control-center.js – GNOME Quick Settings Panel
  * ================================================
  * Tiles: WiFi, Bluetooth, Dark Mode, Do Not Disturb
  * Sliders: Brightness, Volume
@@ -58,7 +58,7 @@ window.ControlCenter = {
     const s = this.state;
 
     this.panel.innerHTML = `
-      <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:12px;">Control Center</div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:12px;">Quick Settings</div>
 
       <!-- Row 1: WiFi, Bluetooth -->
       <div class="cc-row">
@@ -78,12 +78,12 @@ window.ControlCenter = {
       <div class="cc-row">
         <div class="cc-tile ${s.darkMode ? 'active' : ''}" data-cc="darkMode">
           <div class="cc-tile-icon">${s.darkMode ? '🌙' : '☀️'}</div>
-          <div class="cc-tile-label">Dark Mode</div>
+          <div class="cc-tile-label">Dark Style</div>
           <div class="cc-tile-sub">${s.darkMode ? 'On' : 'Off'}</div>
         </div>
         <div class="cc-tile ${s.dnd ? 'active' : ''}" data-cc="dnd">
           <div class="cc-tile-icon">🔕</div>
-          <div class="cc-tile-label">Focus</div>
+          <div class="cc-tile-label">Do Not Disturb</div>
           <div class="cc-tile-sub">${s.dnd ? 'On' : 'Off'}</div>
         </div>
       </div>

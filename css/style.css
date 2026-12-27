@@ -1,16 +1,16 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    style.css – CSS Variables, Resets, Global Typography
-   SAVIO OS – macOS-Inspired Desktop Portfolio
+   SAVIO OS – Linux (Ubuntu / GNOME) Desktop Portfolio
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* ─── Google Fonts Import ─────────────────────────────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Ubuntu+Mono:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
 /* ─── CSS Custom Properties (Design Tokens) ──────────────────────────────── */
 :root {
   /* Typography */
-  --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", sans-serif;
-  --font-mono: "SF Mono", "Fira Code", "JetBrains Mono", "Consolas", monospace;
+  --font-system: "Ubuntu", "Cantarell", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Ubuntu Mono", "JetBrains Mono", "Fira Code", "Liberation Mono", monospace;
   --font-size-xs:   11px;
   --font-size-sm:   12px;
   --font-size-base: 13px;
@@ -31,110 +31,117 @@
   --space-10: 40px;
   --space-12: 48px;
 
-  /* Border Radius */
+  /* Border Radius (GNOME / Adwaita) */
   --radius-sm:   6px;
-  --radius-md:   10px;
-  --radius-lg:   14px;
-  --radius-xl:   18px;
-  --radius-2xl:  22px;
+  --radius-md:   8px;
+  --radius-lg:   10px;
+  --radius-xl:   12px;
+  --radius-2xl:  16px;
   --radius-full: 9999px;
 
   /* Transitions */
-  --transition-fast:   0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --transition-normal: 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --transition-slow:   0.4s  cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --transition-spring: 0.5s  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-fast:   0.14s cubic-bezier(0.2, 0.0, 0.0, 1.0);
+  --transition-normal: 0.22s cubic-bezier(0.2, 0.0, 0.0, 1.0);
+  --transition-slow:   0.36s cubic-bezier(0.2, 0.0, 0.0, 1.0);
+  --transition-spring: 0.35s cubic-bezier(0.22, 1.0, 0.36, 1.0);
 
-  /* ── DARK THEME (default) ─────────────────────────────────────────────── */
-  --bg-primary:       rgba(28, 28, 30, 0.95);
-  --bg-secondary:     rgba(44, 44, 46, 0.9);
-  --bg-tertiary:      rgba(58, 58, 60, 0.85);
-  --bg-glass:         rgba(255, 255, 255, 0.08);
-  --bg-glass-hover:   rgba(255, 255, 255, 0.12);
+  /* ── DARK THEME (Adwaita / Yaru Dark default) ─────────────────────────── */
+  --bg-primary:       rgba(36, 36, 36, 0.96);
+  --bg-secondary:     rgba(48, 48, 48, 0.95);
+  --bg-tertiary:      rgba(61, 61, 61, 0.90);
+  --bg-glass:         rgba(255, 255, 255, 0.06);
+  --bg-glass-hover:   rgba(255, 255, 255, 0.11);
   --bg-glass-active:  rgba(255, 255, 255, 0.16);
-  --bg-overlay:       rgba(0, 0, 0, 0.5);
-  --bg-sidebar:       rgba(28, 28, 30, 0.85);
+  --bg-overlay:       rgba(16, 16, 18, 0.62);
+  --bg-sidebar:       rgba(30, 30, 30, 0.92);
 
-  --text-primary:     rgba(255, 255, 255, 0.92);
-  --text-secondary:   rgba(255, 255, 255, 0.60);
-  --text-tertiary:    rgba(255, 255, 255, 0.36);
+  --text-primary:     rgba(255, 255, 255, 0.94);
+  --text-secondary:   rgba(255, 255, 255, 0.66);
+  --text-tertiary:    rgba(255, 255, 255, 0.42);
   --text-on-accent:   #ffffff;
 
   --border-subtle:    rgba(255, 255, 255, 0.08);
   --border-normal:    rgba(255, 255, 255, 0.14);
   --border-strong:    rgba(255, 255, 255, 0.24);
 
-  --shadow-sm:  0 1px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
-  --shadow-md:  0 4px 16px rgba(0,0,0,0.4), 0 2px 8px rgba(0,0,0,0.3);
-  --shadow-lg:  0 8px 32px rgba(0,0,0,0.5), 0 4px 16px rgba(0,0,0,0.3);
-  --shadow-xl:  0 16px 48px rgba(0,0,0,0.6), 0 8px 24px rgba(0,0,0,0.4);
-  --shadow-window: 0 24px 72px rgba(0,0,0,0.7), 0 8px 24px rgba(0,0,0,0.4);
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.25);
+  --shadow-md:  0 4px 14px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.3);
+  --shadow-lg:  0 8px 28px rgba(0,0,0,0.52), 0 4px 14px rgba(0,0,0,0.32);
+  --shadow-xl:  0 16px 48px rgba(0,0,0,0.62), 0 8px 24px rgba(0,0,0,0.42);
+  --shadow-window: 0 20px 56px rgba(0,0,0,0.68), 0 4px 16px rgba(0,0,0,0.4);
 
   --blur-sm:    blur(8px);
-  --blur-md:    blur(16px);
-  --blur-lg:    blur(24px);
-  --blur-xl:    blur(40px);
+  --blur-md:    blur(14px);
+  --blur-lg:    blur(20px);
+  --blur-xl:    blur(36px);
 
-  /* macOS Accent Colors */
-  --accent-blue:    #0a84ff;
-  --accent-green:   #30d158;
-  --accent-red:     #ff453a;
-  --accent-yellow:  #ffd60a;
-  --accent-orange:  #ff9f0a;
-  --accent-pink:    #ff375f;
-  --accent-purple:  #bf5af2;
-  --accent-teal:    #40c8e0;
-  --accent-indigo:  #5e5ce6;
+  /* Linux / Ubuntu Yaru Accent Colors */
+  --accent-blue:    #e95420; /* Primary UI accent: Ubuntu Orange */
+  --accent-gnome:   #3584e4;
+  --accent-green:   #26a269;
+  --accent-red:     #e01b24;
+  --accent-yellow:  #f5c211;
+  --accent-orange:  #e95420;
+  --accent-pink:    #d56199;
+  --accent-purple:  #77216f;
+  --accent-teal:    #2190a4;
+  --accent-indigo:  #613583;
 
-  /* Traffic Light Colors */
-  --tl-close:    #ff5f57;
-  --tl-minimize: #febc2e;
-  --tl-maximize: #28c840;
-  --tl-hover-stroke: rgba(0,0,0,0.3);
+  /* Window Control Colors (GNOME / Yaru) */
+  --win-btn-bg:       rgba(255, 255, 255, 0.10);
+  --win-btn-hover:    rgba(255, 255, 255, 0.20);
+  --tl-close:         #e95420;
+  --tl-minimize:      rgba(255, 255, 255, 0.16);
+  --tl-maximize:      rgba(255, 255, 255, 0.16);
+  --tl-hover-stroke:  rgba(0,0,0,0.3);
 
-  /* Menu Bar */
-  --menubar-height:  40px;
-  --menubar-bg:      transparent;
-  --menubar-blur:    none;
+  /* GNOME Top Bar */
+  --menubar-height:  32px;
+  --menubar-bg:      rgba(19, 19, 19, 0.88);
+  --menubar-blur:    blur(16px);
 
-  /* Dock */
-  --dock-height:     68px;
-  --dock-icon-size:  52px;
-  --dock-icon-max:   80px;
-  --dock-bg:         rgba(255, 255, 255, 0.10);
-  --dock-border:     rgba(255, 255, 255, 0.14);
-  --dock-blur:       blur(24px);
+  /* Ubuntu Left Vertical Dock */
+  --dock-width:      60px;
+  --dock-height:     64px;
+  --dock-icon-size:  40px;
+  --dock-icon-max:   46px;
+  --dock-bg:         rgba(18, 18, 20, 0.78);
+  --dock-border:     rgba(255, 255, 255, 0.10);
+  --dock-blur:       blur(20px);
 }
 
-/* ── LIGHT THEME ────────────────────────────────────────────────────────── */
+/* ── LIGHT THEME (Yaru Light) ───────────────────────────────────────────── */
 [data-theme="light"] {
-  --bg-primary:      rgba(242, 242, 247, 0.95);
-  --bg-secondary:    rgba(255, 255, 255, 0.90);
-  --bg-tertiary:     rgba(228, 228, 230, 0.90);
-  --bg-glass:        rgba(255, 255, 255, 0.60);
-  --bg-glass-hover:  rgba(255, 255, 255, 0.75);
-  --bg-glass-active: rgba(255, 255, 255, 0.85);
+  --bg-primary:      rgba(246, 245, 244, 0.97);
+  --bg-secondary:    rgba(255, 255, 255, 0.95);
+  --bg-tertiary:     rgba(232, 231, 229, 0.95);
+  --bg-glass:        rgba(0, 0, 0, 0.04);
+  --bg-glass-hover:  rgba(0, 0, 0, 0.08);
+  --bg-glass-active: rgba(0, 0, 0, 0.12);
   --bg-overlay:      rgba(0, 0, 0, 0.35);
-  --bg-sidebar:      rgba(242, 242, 247, 0.85);
+  --bg-sidebar:      rgba(239, 238, 236, 0.96);
 
-  --text-primary:    rgba(0, 0, 0, 0.88);
-  --text-secondary:  rgba(0, 0, 0, 0.56);
-  --text-tertiary:   rgba(0, 0, 0, 0.32);
+  --text-primary:    rgba(30, 30, 30, 0.92);
+  --text-secondary:  rgba(30, 30, 30, 0.62);
+  --text-tertiary:   rgba(30, 30, 30, 0.40);
 
-  --border-subtle:   rgba(0, 0, 0, 0.06);
-  --border-normal:   rgba(0, 0, 0, 0.12);
-  --border-strong:   rgba(0, 0, 0, 0.20);
+  --border-subtle:   rgba(0, 0, 0, 0.08);
+  --border-normal:   rgba(0, 0, 0, 0.14);
+  --border-strong:   rgba(0, 0, 0, 0.24);
 
-  --shadow-sm:  0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.08);
-  --shadow-md:  0 4px 16px rgba(0,0,0,0.16), 0 2px 8px rgba(0,0,0,0.10);
-  --shadow-lg:  0 8px 32px rgba(0,0,0,0.20), 0 4px 16px rgba(0,0,0,0.12);
-  --shadow-xl:  0 16px 48px rgba(0,0,0,0.24), 0 8px 24px rgba(0,0,0,0.14);
-  --shadow-window: 0 24px 72px rgba(0,0,0,0.28), 0 8px 24px rgba(0,0,0,0.14);
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md:  0 4px 14px rgba(0,0,0,0.14), 0 2px 6px rgba(0,0,0,0.08);
+  --shadow-lg:  0 8px 28px rgba(0,0,0,0.18), 0 4px 12px rgba(0,0,0,0.10);
+  --shadow-xl:  0 16px 48px rgba(0,0,0,0.22), 0 8px 24px rgba(0,0,0,0.12);
+  --shadow-window: 0 18px 50px rgba(0,0,0,0.24), 0 4px 14px rgba(0,0,0,0.12);
 
-  --menubar-bg:  transparent;
-  --menubar-blur: none;
-  --dock-bg:     rgba(200, 200, 205, 0.55);
-  --dock-border: rgba(0, 0, 0, 0.12);
+  --win-btn-bg:    rgba(0, 0, 0, 0.07);
+  --win-btn-hover: rgba(0, 0, 0, 0.14);
+
+  --menubar-bg:  rgba(24, 24, 24, 0.92); /* GNOME keeps a sleek dark top bar even in light mode */
+  --menubar-blur: blur(16px);
+  --dock-bg:     rgba(24, 24, 26, 0.78);
+  --dock-border: rgba(255, 255, 255, 0.12);
 }
 
 /* ─── Global Reset ────────────────────────────────────────────────────────── */
@@ -167,11 +174,11 @@ body {
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.22);
   border-radius: 3px;
 }
-::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.35); }
-[data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.36); }
+[data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.22); }
 
 /* ─── Typography Utilities ───────────────────────────────────────────────── */
 .text-xs  { font-size: var(--font-size-xs); }
@@ -215,8 +222,8 @@ body {
 
 /* ─── Selection ──────────────────────────────────────────────────────────── */
 ::selection {
-  background: rgba(10, 132, 255, 0.4);
-  color: var(--text-primary);
+  background: rgba(233, 84, 32, 0.40);
+  color: #fff;
 }
 
 /* ─── Utility: allow text selection inside apps ──────────────────────────── */
@@ -242,6 +249,7 @@ button, a, .dock-item, .menubar-item, .menubar-indicator, .desktop-icon, .window
 @media (max-width: 768px) {
   :root {
     --menubar-height: env(safe-area-inset-top, 0px);
+    --dock-width: 0px;
     --dock-height: 60px;
     --dock-icon-size: 40px;
     --font-size-base: 13px;
@@ -251,4 +259,3 @@ button, a, .dock-item, .menubar-item, .menubar-indicator, .desktop-icon, .window
     -webkit-overflow-scrolling: touch;
   }
 }
-

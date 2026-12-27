@@ -1,7 +1,7 @@
 /**
- * dock.js – macOS Bottom Dock
- * ============================
- * Magnification effect, tooltips, running indicators, launch animation.
+ * dock.js – Linux Ubuntu Left Vertical Dock
+ * ===========================================
+ * Tooltips, running indicators, launch pulse animation.
  */
 
 window.Dock = {
@@ -13,7 +13,6 @@ window.Dock = {
     if (!this.dockEl) return;
 
     this._render();
-    this._bindMagnification();
     this._bindLaunch();
   },
 
@@ -22,15 +21,15 @@ window.Dock = {
     if (!this.dockEl) return;
     const C = window.CONFIG;
 
-    this.dockEl.innerHTML = C.dockApps.map((app, i) => {
-      const isTrash  = app.id === 'trash';
-      const isSep    = app.id === 'trash'; // separator before trash
+    this.dockEl.innerHTML = C.dockApps.map((app) => {
+      const isTrash     = app.id === 'trash';
+      const isLauncher  = app.id === 'launchpad';
 
       return `
-        ${isSep ? '<div class="dock-separator"></div>' : ''}
+        ${isTrash ? '<div class="dock-spacer"></div><div class="dock-separator"></div>' : ''}
         <div class="dock-item" data-app="${app.id}" data-name="${app.name}">
           <div class="dock-icon" id="dock-icon-${app.id}">
-            ${this._getIcon(app)}
+            ${isLauncher ? this._getLauncherIcon() : this._getIcon(app)}
           </div>
           <div class="dock-indicator"></div>
           <div class="dock-tooltip">${app.name}</div>
@@ -39,36 +38,26 @@ window.Dock = {
     }).join('');
   },
 
+  // ─── GNOME 9-dot Show Applications Icon ───────────────────────────────────
+  _getLauncherIcon() {
+    return `
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="rgba(255,255,255,0.9)" style="width:24px;height:24px;">
+        <circle cx="5" cy="5" r="2"/>
+        <circle cx="12" cy="5" r="2"/>
+        <circle cx="19" cy="5" r="2"/>
+        <circle cx="5" cy="12" r="2"/>
+        <circle cx="12" cy="12" r="2"/>
+        <circle cx="19" cy="12" r="2"/>
+        <circle cx="5" cy="19" r="2"/>
+        <circle cx="12" cy="19" r="2"/>
+        <circle cx="19" cy="19" r="2"/>
+      </svg>
+    `;
+  },
+
   // ─── Icon HTML (SVG-based for key apps, emoji fallback) ───────────────────
   _getIcon(app) {
     return `<img src="assets/icons/${app.id}.svg" alt="${app.name}" draggable="false" style="width:100%;height:100%;object-fit:contain;border-radius:22%;" onerror="this.onerror=null;this.parentElement.innerHTML='<span style=\\'font-size:36px;line-height:1;\\'>${app.emoji}</span>';" />`;
-  },
-
-  // ─── Magnification Effect ─────────────────────────────────────────────────
-  _bindMagnification() {
-    if (!this.dockEl) return;
-
-    const MAG_FACTOR = 1.6;  // max scale multiplier
-    const MAG_RANGE  = 100;  // px radius of magnification effect
-
-    this.dockEl.addEventListener('mousemove', (e) => {
-      const items = this.dockEl.querySelectorAll('.dock-item');
-      items.forEach(item => {
-        const rect  = item.querySelector('.dock-icon').getBoundingClientRect();
-        const cx    = rect.left + rect.width / 2;
-        const dist  = Math.abs(e.clientX - cx);
-        const scale = dist < MAG_RANGE
-          ? 1 + (MAG_FACTOR - 1) * Math.cos((dist / MAG_RANGE) * (Math.PI / 2))
-          : 1;
-        item.style.setProperty('--dock-scale', scale.toFixed(3));
-      });
-    });
-
-    this.dockEl.addEventListener('mouseleave', () => {
-      this.dockEl.querySelectorAll('.dock-item').forEach(item => {
-        item.style.setProperty('--dock-scale', '1');
-      });
-    });
   },
 
   // ─── Launch on Click ─────────────────────────────────────────────────────

@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   windows.css – Application Windows (Chrome, Drag, Traffic Lights, Resize)
-   SAVIO OS – macOS-Inspired Desktop Portfolio
+   windows.css – GNOME / Adwaita Application Windows & Overlays
+   SAVIO OS – Linux (Ubuntu / GNOME) Desktop Portfolio
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* ─── Window Base ─────────────────────────────────────────────────────────── */
@@ -22,39 +22,42 @@
   z-index: 100;
 }
 
-/* Focused window gets stronger shadow */
 .window.focused {
-  box-shadow: var(--shadow-window), 0 0 0 1px rgba(255,255,255,0.08);
+  box-shadow: var(--shadow-window), 0 0 0 1px rgba(255, 255, 255, 0.10);
 }
 
-/* Unfocused window is slightly dimmed */
 .window:not(.focused) {
-  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
-/* ─── Window Title Bar ────────────────────────────────────────────────────── */
+/* ─── Window Header Bar (GNOME / GTK4 style, controls on RIGHT) ──────────── */
 .window-titlebar {
   display: flex;
   align-items: center;
-  padding: 0 14px;
-  height: 42px;
+  justify-content: flex-end;
+  padding: 0 12px;
+  height: 40px;
   flex-shrink: 0;
   cursor: grab;
-  background: rgba(255,255,255,0.03);
+  background: rgba(255, 255, 255, 0.03);
   border-bottom: 1px solid var(--border-subtle);
   position: relative;
   user-select: none;
 }
 
+[data-theme="light"] .window-titlebar {
+  background: rgba(0, 0, 0, 0.025);
+}
+
 .window-titlebar:active { cursor: grabbing; }
 
-/* Title text */
+/* Title text centered */
 .window-title {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
   color: var(--text-primary);
   pointer-events: none;
   white-space: nowrap;
@@ -62,7 +65,7 @@
 
 .window:not(.focused) .window-title { color: var(--text-secondary); }
 
-/* ─── Traffic Light Buttons ───────────────────────────────────────────────── */
+/* ─── Linux Window Control Buttons (Right-aligned Adwaita/Yaru circles) ───── */
 .window-controls {
   display: flex;
   align-items: center;
@@ -72,58 +75,71 @@
 }
 
 .window-btn {
-  width: 12px;
-  height: 12px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
+  background: var(--win-btn-bg);
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
   position: relative;
-  transition: filter var(--transition-fast), transform var(--transition-fast);
+  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
-.window-btn:hover { transform: scale(1.1); }
-.window-btn:active { transform: scale(0.9); }
+.window-btn:hover {
+  background: var(--win-btn-hover);
+}
 
-/* Button icons (shown on hover) */
+.window-btn:active {
+  transform: scale(0.92);
+}
+
+/* Always visibly crisp icons like GNOME/Ubuntu */
 .window-btn .btn-icon {
-  position: absolute;
-  font-size: 7px;
-  font-weight: 900;
+  font-size: 12px;
+  font-weight: 600;
   line-height: 1;
-  opacity: 0;
-  color: rgba(0,0,0,0.5);
-  transition: opacity var(--transition-fast);
+  opacity: 0.9;
+  color: inherit;
   pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.window-controls:hover .btn-icon { opacity: 1; }
-
-/* Close */
+/* Ubuntu Yaru Close Button accent */
 .btn-close {
+  background: rgba(233, 84, 32, 0.22);
+  color: #fff;
+}
+
+.btn-close:hover {
   background: var(--tl-close);
-  box-shadow: 0 0 0 1px rgba(0,0,0,0.15);
+  color: #fff;
 }
-.btn-close:hover { filter: brightness(1.15); }
 
-/* Minimize */
-.btn-minimize {
-  background: var(--tl-minimize);
-  box-shadow: 0 0 0 1px rgba(0,0,0,0.15);
+[data-theme="light"] .btn-close {
+  background: rgba(233, 84, 32, 0.16);
+  color: var(--tl-close);
 }
-.btn-minimize:hover { filter: brightness(1.15); }
 
-/* Maximize */
-.btn-maximize {
-  background: var(--tl-maximize);
-  box-shadow: 0 0 0 1px rgba(0,0,0,0.15);
+[data-theme="light"] .btn-close:hover {
+  background: var(--tl-close);
+  color: #fff;
 }
-.btn-maximize:hover { filter: brightness(1.15); }
 
-/* Unfocused – desaturated buttons */
-.window:not(.focused) .window-btn { filter: grayscale(0.6) brightness(0.9); }
+.btn-minimize:hover,
+.btn-maximize:hover {
+  background: var(--win-btn-hover);
+}
+
+/* Unfocused window buttons slightly muted */
+.window:not(.focused) .window-btn {
+  opacity: 0.55;
+}
 
 /* ─── Window Content Area ─────────────────────────────────────────────────── */
 .window-content {
@@ -134,36 +150,35 @@
   flex-direction: column;
 }
 
-/* When content needs scroll */
 .window-content.scrollable {
   overflow-y: auto;
 }
 
 /* ─── Window States ───────────────────────────────────────────────────────── */
-
-/* Maximized */
 .window.maximized {
   top: var(--menubar-height) !important;
-  left: 0 !important;
-  width: 100vw !important;
-  height: calc(100vh - var(--menubar-height) - var(--dock-height) - 20px) !important;
+  left: var(--dock-width) !important;
+  width: calc(100vw - var(--dock-width)) !important;
+  height: calc(100vh - var(--menubar-height)) !important;
   border-radius: 0 !important;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
   transition: all var(--transition-normal);
 }
 
-/* Minimized – not visible (animates toward dock) */
 .window.minimized {
   display: none;
 }
 
-/* ─── Window Toolbar (optional, app-specific) ────────────────────────────── */
+/* ─── Window Toolbar ──────────────────────────────────────────────────────── */
 .window-toolbar {
   display: flex;
   align-items: center;
   gap: var(--space-2);
   padding: 6px 12px;
   border-bottom: 1px solid var(--border-subtle);
-  background: rgba(255,255,255,0.02);
+  background: rgba(255, 255, 255, 0.02);
   flex-shrink: 0;
 }
 
@@ -200,59 +215,27 @@
   z-index: 10;
 }
 
-.resize-handle.se {
-  bottom: 0; right: 0;
-  width: 16px; height: 16px;
-  cursor: se-resize;
-}
-.resize-handle.s {
-  bottom: 0; left: 16px; right: 16px;
-  height: 6px;
-  cursor: s-resize;
-}
-.resize-handle.e {
-  right: 0; top: 16px; bottom: 16px;
-  width: 6px;
-  cursor: e-resize;
-}
-.resize-handle.n {
-  top: 0; left: 16px; right: 16px;
-  height: 6px;
-  cursor: n-resize;
-}
-.resize-handle.w {
-  left: 0; top: 16px; bottom: 16px;
-  width: 6px;
-  cursor: w-resize;
-}
-.resize-handle.ne {
-  top: 0; right: 0;
-  width: 16px; height: 16px;
-  cursor: ne-resize;
-}
-.resize-handle.nw {
-  top: 0; left: 0;
-  width: 16px; height: 16px;
-  cursor: nw-resize;
-}
-.resize-handle.sw {
-  bottom: 0; left: 0;
-  width: 16px; height: 16px;
-  cursor: sw-resize;
-}
+.resize-handle.se { bottom: 0; right: 0; width: 16px; height: 16px; cursor: se-resize; }
+.resize-handle.s  { bottom: 0; left: 16px; right: 16px; height: 6px; cursor: s-resize; }
+.resize-handle.e  { right: 0; top: 16px; bottom: 16px; width: 6px; cursor: e-resize; }
+.resize-handle.n  { top: 0; left: 16px; right: 16px; height: 6px; cursor: n-resize; }
+.resize-handle.w  { left: 0; top: 16px; bottom: 16px; width: 6px; cursor: w-resize; }
+.resize-handle.ne { top: 0; right: 0; width: 16px; height: 16px; cursor: ne-resize; }
+.resize-handle.nw { top: 0; left: 0; width: 16px; height: 16px; cursor: nw-resize; }
+.resize-handle.sw { bottom: 0; left: 0; width: 16px; height: 16px; cursor: sw-resize; }
 
-/* ─── Spotlight Overlay ───────────────────────────────────────────────────── */
+/* ─── App Search / Rofi-style Overlay (formerly Spotlight) ────────────────── */
 #spotlight-overlay {
   position: fixed;
   inset: 0;
   z-index: 8000;
-  background: rgba(0,0,0,0.45);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(12, 12, 14, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding-top: 18vh;
+  padding-top: 16vh;
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--transition-normal);
@@ -263,17 +246,17 @@
   pointer-events: all;
 }
 
-/* ─── Spotlight Panel ─────────────────────────────────────────────────────── */
 #spotlight-panel {
-  width: min(640px, 90vw);
-  background: rgba(44,44,46,0.92);
-  backdrop-filter: blur(32px);
-  -webkit-backdrop-filter: blur(32px);
-  border: 1px solid rgba(255,255,255,0.14);
-  border-radius: var(--radius-2xl);
-  box-shadow: 0 32px 64px rgba(0,0,0,0.6);
+  width: min(580px, 92vw);
+  background: rgba(34, 34, 36, 0.96);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 2px solid var(--accent-orange);
+  border-radius: 14px;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
   overflow: hidden;
-  transform: scale(0.96) translateY(-8px);
+  transform: scale(0.97) translateY(-8px);
   transition: transform var(--transition-spring);
 }
 
@@ -282,21 +265,21 @@
 }
 
 [data-theme="light"] #spotlight-panel {
-  background: rgba(242,242,247,0.92);
-  border-color: rgba(0,0,0,0.12);
+  background: rgba(246, 245, 244, 0.97);
+  border-color: rgba(0, 0, 0, 0.14);
+  border-top-color: var(--accent-orange);
 }
 
-/* ─── Spotlight Input ─────────────────────────────────────────────────────── */
 #spotlight-input-wrapper {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 20px;
+  padding: 14px 18px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 #spotlight-search-icon {
-  color: var(--text-secondary);
+  color: var(--accent-orange);
   font-size: 18px;
   flex-shrink: 0;
 }
@@ -306,16 +289,15 @@
   background: none;
   border: none;
   outline: none;
-  font-size: var(--font-size-xl);
+  font-size: 17px;
   font-family: var(--font-system);
-  font-weight: 300;
+  font-weight: 400;
   color: var(--text-primary);
-  caret-color: var(--accent-blue);
+  caret-color: var(--accent-orange);
 }
 
 #spotlight-input::placeholder { color: var(--text-tertiary); }
 
-/* ─── Spotlight Results ───────────────────────────────────────────────────── */
 #spotlight-results {
   max-height: 360px;
   overflow-y: auto;
@@ -323,8 +305,8 @@
 }
 
 .spotlight-category {
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 10.5px;
+  font-weight: 700;
   color: var(--text-tertiary);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -335,8 +317,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 12px;
-  border-radius: var(--radius-md);
+  padding: 9px 12px;
+  border-radius: 8px;
   cursor: pointer;
   transition: background var(--transition-fast);
 }
@@ -349,26 +331,26 @@
 
 .spotlight-result:hover .spotlight-result-sub,
 .spotlight-result.selected .spotlight-result-sub {
-  color: rgba(255,255,255,0.75);
+  color: rgba(255, 255, 255, 0.8);
 }
 
-.spotlight-result-icon { font-size: 22px; }
+.spotlight-result-icon { font-size: 20px; }
 .spotlight-result-info { flex: 1; min-width: 0; }
-.spotlight-result-name { font-size: var(--font-size-md); font-weight: 500; }
-.spotlight-result-sub  { font-size: var(--font-size-xs); color: var(--text-secondary); margin-top: 1px; }
+.spotlight-result-name { font-size: 13.5px; font-weight: 500; }
+.spotlight-result-sub  { font-size: 11px; color: var(--text-secondary); margin-top: 1px; }
 
-/* ─── Launchpad Overlay ───────────────────────────────────────────────────── */
+/* ─── GNOME Applications Grid Overlay (formerly Launchpad) ────────────────── */
 #launchpad-overlay {
   position: fixed;
   inset: 0;
   z-index: 7000;
-  background: rgba(0,0,0,0.6);
-  backdrop-filter: blur(32px);
-  -webkit-backdrop-filter: blur(32px);
+  background: rgba(22, 22, 26, 0.86);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 60px;
+  padding-top: 64px;
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--transition-normal);
@@ -379,35 +361,36 @@
   pointer-events: all;
 }
 
-/* ─── Launchpad Search ────────────────────────────────────────────────────── */
 #launchpad-search-wrap {
   position: relative;
-  margin-bottom: 32px;
+  margin-bottom: 36px;
 }
 
 #launchpad-search {
-  width: 240px;
-  padding: 8px 36px;
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.2);
-  border-radius: var(--radius-full);
-  font-size: var(--font-size-md);
+  width: 300px;
+  padding: 9px 18px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+  font-size: 14px;
   font-family: var(--font-system);
   color: #fff;
   outline: none;
   text-align: center;
-  transition: background var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast);
 }
 
-#launchpad-search:focus { background: rgba(255,255,255,0.15); }
-#launchpad-search::placeholder { color: rgba(255,255,255,0.4); }
+#launchpad-search:focus {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--accent-orange);
+}
+#launchpad-search::placeholder { color: rgba(255, 255, 255, 0.5); }
 
-/* ─── Launchpad Grid ──────────────────────────────────────────────────────── */
 #launchpad-grid {
   display: grid;
-  grid-template-columns: repeat(7, 90px);
-  gap: 20px 10px;
-  max-width: 700px;
+  grid-template-columns: repeat(6, 100px);
+  gap: 20px 14px;
+  max-width: 720px;
 }
 
 .launchpad-icon {
@@ -416,54 +399,57 @@
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  padding: 10px;
-  border-radius: var(--radius-lg);
-  transition: transform var(--transition-fast), opacity var(--transition-fast);
+  padding: 12px 8px;
+  border-radius: 12px;
+  transition: background var(--transition-fast), transform var(--transition-fast);
 }
 
-.launchpad-icon:hover { transform: scale(1.1); }
-.launchpad-icon:active { transform: scale(0.95); }
+.launchpad-icon:hover {
+  background: rgba(255, 255, 255, 0.10);
+  transform: translateY(-2px);
+}
+.launchpad-icon:active { transform: scale(0.96); }
 
 .launchpad-icon-img {
-  width: 60px;
-  height: 60px;
-  font-size: 48px;
+  width: 56px;
+  height: 56px;
+  font-size: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 22%;
-  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+  border-radius: 12px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
 }
 
 .launchpad-icon-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: #fff;
   text-align: center;
-  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
-/* ─── Control Center ──────────────────────────────────────────────────────── */
+/* ─── GNOME Quick Settings Panel (formerly Control Center) ────────────────── */
 #control-center {
   position: fixed;
   top: calc(var(--menubar-height) + 8px);
-  right: 8px;
-  width: 300px;
-  background: rgba(44,44,46,0.92);
-  backdrop-filter: blur(32px);
-  -webkit-backdrop-filter: blur(32px);
-  border: 1px solid rgba(255,255,255,0.14);
-  border-radius: var(--radius-2xl);
+  right: 10px;
+  width: 316px;
+  background: rgba(36, 36, 38, 0.96);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
   box-shadow: var(--shadow-xl);
   z-index: 9000;
   padding: 16px;
   display: none;
-  animation: contextMenuAppear 0.2s ease;
+  animation: contextMenuAppear 0.16s ease;
 }
 
 [data-theme="light"] #control-center {
-  background: rgba(242,242,247,0.92);
-  border-color: rgba(0,0,0,0.12);
+  background: rgba(246, 245, 244, 0.97);
+  border-color: rgba(0, 0, 0, 0.14);
 }
 
 #control-center.visible { display: block; }
@@ -471,31 +457,47 @@
 .cc-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 10px;
 }
 
 .cc-tile {
-  background: var(--bg-glass);
-  border-radius: var(--radius-lg);
-  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  padding: 9px 14px;
   cursor: pointer;
   transition: background var(--transition-fast);
   border: 1px solid var(--border-subtle);
 }
 
-.cc-tile:hover { background: var(--bg-glass-hover); }
-.cc-tile.active { background: rgba(10,132,255,0.3); border-color: rgba(10,132,255,0.5); }
+[data-theme="light"] .cc-tile {
+  background: rgba(0, 0, 0, 0.06);
+}
 
-.cc-tile-icon { font-size: 20px; margin-bottom: 4px; }
-.cc-tile-label { font-size: 11px; font-weight: 600; color: var(--text-primary); }
+.cc-tile:hover { background: var(--bg-glass-hover); }
+.cc-tile.active {
+  background: var(--accent-orange);
+  border-color: var(--accent-orange);
+  color: #fff;
+}
+
+.cc-tile.active .cc-tile-label,
+.cc-tile.active .cc-tile-sub {
+  color: #fff;
+}
+
+.cc-tile-icon { font-size: 16px; }
+.cc-tile-label { font-size: 12px; font-weight: 600; color: var(--text-primary); }
 .cc-tile-sub   { font-size: 10px; color: var(--text-secondary); }
 
 .cc-slider-row {
   background: var(--bg-glass);
-  border-radius: var(--radius-lg);
-  padding: 12px;
-  margin-bottom: 10px;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
   border: 1px solid var(--border-subtle);
 }
 
@@ -512,9 +514,9 @@
 .cc-slider {
   width: 100%;
   -webkit-appearance: none;
-  height: 4px;
-  border-radius: 2px;
-  background: rgba(255,255,255,0.15);
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.16);
   outline: none;
   cursor: pointer;
 }
@@ -526,7 +528,7 @@
   border-radius: 50%;
   background: #fff;
   cursor: pointer;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 
 /* ─── Mobile Windows & Overlays (<= 768px) ──────────────────────────────── */
@@ -539,7 +541,7 @@
     width: 100vw !important;
     height: calc(100vh - var(--menubar-height) - var(--dock-height) - 10px) !important;
     height: calc(100dvh - var(--menubar-height) - var(--dock-height) - 10px) !important;
-    border-radius: 18px 18px 0 0 !important;
+    border-radius: 14px 14px 0 0 !important;
     border-left: none !important;
     border-right: none !important;
     border-bottom: none !important;
@@ -547,50 +549,36 @@
 
   .window-titlebar {
     height: 44px;
-    padding: 0 14px;
+    padding: 0 12px;
   }
 
   .window-controls {
-    gap: 12px;
+    gap: 10px;
   }
 
-  /* Make traffic light buttons touch-friendly */
   .window-btn {
-    width: 15px;
-    height: 15px;
-  }
-
-  .window-btn::before {
-    content: '';
-    position: absolute;
-    inset: -10px;
-  }
-
-  .window-btn .btn-icon {
-    opacity: 0.8 !important;
-    font-size: 8px;
+    width: 28px;
+    height: 28px;
   }
 
   .window-title {
     font-size: 13px;
-    max-width: 50vw;
+    max-width: 48vw;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  /* Disable desktop resize handles on mobile */
   .resize-handle {
     display: none !important;
   }
 
-  /* Mobile Spotlight */
   #spotlight-overlay {
     padding-top: 8vh;
   }
 
   #spotlight-panel {
     width: 94vw;
-    border-radius: 18px;
+    border-radius: 14px;
   }
 
   #spotlight-input-wrapper {
@@ -601,7 +589,6 @@
     font-size: 16px;
   }
 
-  /* Mobile Launchpad */
   #launchpad-overlay {
     padding-top: 36px;
   }
@@ -611,8 +598,8 @@
   }
 
   #launchpad-search {
-    width: 80vw;
-    max-width: 260px;
+    width: 82vw;
+    max-width: 280px;
   }
 
   #launchpad-grid {
@@ -628,7 +615,6 @@
     font-size: 40px;
   }
 
-  /* Mobile Control Center */
   #control-center {
     width: calc(100vw - 16px);
     right: 8px;
@@ -637,4 +623,3 @@
     margin: 0 auto;
   }
 }
-

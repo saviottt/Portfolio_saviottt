@@ -121,26 +121,26 @@ const CONFIG = {
   // ─── Wallpapers ───────────────────────────────────────────────────────────
   wallpapers: [
     { id: "video",    name: "Dynamic Live (bg.mp4)", type: "video", src: "bg.mp4", css: "linear-gradient(135deg, #111 0%, #222 100%)" },
-    { id: "sonoma",   name: "Sonoma",                type: "gradient", css: "linear-gradient(135deg, #1a1a2e 0%, #16213e 30%, #0f3460 60%, #533483 100%)" },
-    { id: "sequoia",  name: "Sequoia",               type: "gradient", css: "linear-gradient(135deg, #0d1117 0%, #1a3a2a 40%, #2d5a3d 70%, #0d2818 100%)" },
-    { id: "monterey", name: "Monterey",              type: "gradient", css: "linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7b2d8b 100%)" },
-    { id: "aurora",   name: "Aurora",                type: "gradient", css: "linear-gradient(135deg, #000428 0%, #004e92 50%, #2b5876 100%)" },
-    { id: "sunset",   name: "Sunset",                type: "gradient", css: "linear-gradient(135deg, #1a0533 0%, #6d1b7b 30%, #c2185b 60%, #ff7043 100%)" },
+    { id: "noble",    name: "Ubuntu Noble",          type: "gradient", css: "linear-gradient(135deg, #2c001e 0%, #5e2750 40%, #77216f 70%, #e95420 100%)" },
+    { id: "jammy",    name: "Ubuntu Jammy",          type: "gradient", css: "linear-gradient(135deg, #1e0028 0%, #48185e 45%, #77216f 75%, #c74919 100%)" },
+    { id: "popos",    name: "Pop!_OS Dark",          type: "gradient", css: "linear-gradient(135deg, #14191f 0%, #1c2833 45%, #2b4c5e 75%, #48b9c7 100%)" },
+    { id: "fedora",   name: "Fedora Deep",           type: "gradient", css: "linear-gradient(135deg, #0b1629 0%, #1b3b6f 50%, #3c6eb4 100%)" },
+    { id: "arch",     name: "Arch Void",             type: "gradient", css: "linear-gradient(135deg, #0d1117 0%, #132238 45%, #1793d1 100%)" },
   ],
 
   // ─── Dock Apps ────────────────────────────────────────────────────────────
   dockApps: [
-    { id: "finder",    name: "Finder",    icon: "finder",    emoji: "📁" },
-    { id: "safari",    name: "Safari",    icon: "safari",    emoji: "🌐" },
-    { id: "terminal",  name: "Terminal",  icon: "terminal",  emoji: "⬛" },
-    { id: "vscode",    name: "VS Code",   icon: "vscode",    emoji: "💻" },
-    { id: "github",    name: "GitHub",    icon: "github",    emoji: "🐙" },
-    { id: "projects",  name: "Projects",  icon: "projects",  emoji: "🚀" },
-    { id: "resume",    name: "Resume",    icon: "resume",    emoji: "📄" },
-    { id: "about",     name: "About Me",  icon: "about",     emoji: "👤" },
-    { id: "contact",   name: "Contact",   icon: "contact",   emoji: "✉️" },
-    { id: "launchpad", name: "Launchpad", icon: "launchpad", emoji: "🚀" },
-    { id: "trash",     name: "Trash",     icon: "trash",     emoji: "🗑️" },
+    { id: "finder",    name: "Files",        icon: "finder",    emoji: "📁" },
+    { id: "safari",    name: "Browser",      icon: "safari",    emoji: "🌐" },
+    { id: "terminal",  name: "Terminal",     icon: "terminal",  emoji: "⬛" },
+    { id: "vscode",    name: "VS Code",      icon: "vscode",    emoji: "💻" },
+    { id: "github",    name: "GitHub",       icon: "github",    emoji: "🐙" },
+    { id: "projects",  name: "Projects",     icon: "projects",  emoji: "🚀" },
+    { id: "resume",    name: "Resume",       icon: "resume",    emoji: "📄" },
+    { id: "about",     name: "About Me",     icon: "about",     emoji: "👤" },
+    { id: "contact",   name: "Contact",      icon: "contact",   emoji: "✉️" },
+    { id: "trash",     name: "Trash",        icon: "trash",     emoji: "🗑️" },
+    { id: "launchpad", name: "Applications", icon: "launchpad", emoji: "⊞" },
   ],
 
   // ─── Resume ───────────────────────────────────────────────────────────────

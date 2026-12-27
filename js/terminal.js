@@ -166,7 +166,7 @@ window.TerminalApp = {
     if (commands[cmd]) {
       commands[cmd].call(this, winId, args);
     } else {
-      this._print(winId, `<span class="t-err">zsh: command not found: ${this._escape(cmd)}</span>`, '');
+      this._print(winId, `<span class="t-err">bash: ${this._escape(cmd)}: command not found</span>`, '');
       this._print(winId, `<span class="t-dim">Type <span class="t-info">help</span> for available commands.</span>`, '');
     }
   },
@@ -323,15 +323,14 @@ window.TerminalApp = {
       neofetch: (winId) => {
         const lines = [
           ``,
-          `  <span style="color:#0a84ff;font-size:14px;">     ██████  ██████  ██   ██</span>`,
-          `  <span style="color:#0a84ff;font-size:14px;">    ██      ██   ██ ██   ██  <span class="t-success t-bold">savio@savio-os</span></span>`,
-          `  <span style="color:#0a84ff;font-size:14px;">     █████  ███████ ██   ██  <span class="t-dim">──────────────</span></span>`,
-          `  <span style="color:#0a84ff;font-size:14px;">        ██  ██   ██  ██ ██   <span class="t-info">OS      </span><span class="t-out">Savio OS 1.0.0</span></span>`,
-          `  <span style="color:#0a84ff;font-size:14px;">    ██████  ██   ██   ███    <span class="t-info">Shell   </span><span class="t-out">zsh 5.9</span></span>`,
-          `                              <span class="t-info">Theme   </span><span class="t-out">macOS Sonoma Dark</span>`,
-          `                              <span class="t-info">CPU     </span><span class="t-out">Apple M-series</span>`,
-          `                              <span class="t-info">Memory  </span><span class="t-out">16 GB</span>`,
-          `                              <span class="t-info">User    </span><span class="t-out">Don Savio Thomas</span>`,
+          `  <span style="color:#e95420;font-weight:700;">       .--.        <span class="t-success t-bold">savio@savio-os</span></span>`,
+          `  <span style="color:#e95420;font-weight:700;">      |o_o |       <span class="t-dim">──────────────────</span></span>`,
+          `  <span style="color:#e95420;font-weight:700;">      |:_/ |       <span class="t-info">OS      </span><span class="t-out">Ubuntu 24.04 LTS (Savio OS)</span></span>`,
+          `  <span style="color:#e95420;font-weight:700;">     //   \\ \\      <span class="t-info">Kernel  </span><span class="t-out">6.8.0-generic x86_64</span></span>`,
+          `  <span style="color:#e95420;font-weight:700;">    (|     | )     <span class="t-info">Shell   </span><span class="t-out">bash 5.2</span></span>`,
+          `  <span style="color:#e95420;font-weight:700;">   /'\\_   _/\`\\     <span class="t-info">DE      </span><span class="t-out">GNOME 46 (Yaru Dark)</span></span>`,
+          `  <span style="color:#e95420;font-weight:700;">   \\___)=(___/     <span class="t-info">Memory  </span><span class="t-out">16 GB</span></span>`,
+          `                     <span class="t-info">User    </span><span class="t-out">Don Savio Thomas</span>`,
           ``,
         ];
         lines.forEach(l => this._print(winId, l, ''));

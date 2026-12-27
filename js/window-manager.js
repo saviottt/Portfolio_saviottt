@@ -43,8 +43,8 @@ class WindowManager {
 
     // Cascade position (only on desktop)
     const offset = isMobile ? 0 : (this.windows.size % 8) * 24;
-    const x = isMobile ? 0 : (options.x ?? Math.max(20, (window.innerWidth  - w) / 2 + offset));
-    const y = isMobile ? 38 : (options.y ?? Math.max(28, (window.innerHeight - h) / 2 + offset - 40));
+    const x = isMobile ? 0 : (options.x ?? Math.max(76, (window.innerWidth  - w) / 2 + offset + 30));
+    const y = isMobile ? 38 : (options.y ?? Math.max(36, (window.innerHeight - h) / 2 + offset - 20));
 
     // Build window element
     const el = this._buildWindow(id, appId, title, w, h, x, y);
@@ -178,7 +178,7 @@ class WindowManager {
     if (top) this.focus(top);
     else {
       this.activeId = null;
-      this._updateMenuBar('Finder');
+      this._updateMenuBar('Files');
     }
   }
 
@@ -195,18 +195,18 @@ class WindowManager {
 
     el.innerHTML = `
       <div class="window-titlebar" data-id="${id}">
+        <span class="window-title">${title}</span>
         <div class="window-controls">
-          <div class="window-btn btn-close" data-action="close" data-id="${id}" title="Close">
-            <span class="btn-icon">✕</span>
-          </div>
           <div class="window-btn btn-minimize" data-action="minimize" data-id="${id}" title="Minimize">
             <span class="btn-icon">−</span>
           </div>
-          <div class="window-btn btn-maximize" data-action="maximize" data-id="${id}" title="Zoom">
-            <span class="btn-icon">+</span>
+          <div class="window-btn btn-maximize" data-action="maximize" data-id="${id}" title="Maximize">
+            <span class="btn-icon">□</span>
+          </div>
+          <div class="window-btn btn-close" data-action="close" data-id="${id}" title="Close">
+            <span class="btn-icon">×</span>
           </div>
         </div>
-        <span class="window-title">${title}</span>
       </div>
       <div class="window-content" id="${id}-content"></div>
       <div class="resize-handle n"  data-resize="n"  data-id="${id}"></div>
@@ -353,8 +353,8 @@ class WindowManager {
       if (!win) return;
       const dx = e.clientX - startX;
       const dy = e.clientY - startY;
-      const newLeft = Math.max(0, origLeft + dx);
-      const newTop  = Math.max(40, origTop  + dy);
+      const newLeft = Math.max(window.innerWidth <= 768 ? 0 : 60, origLeft + dx);
+      const newTop  = Math.max(32, origTop  + dy);
       win.el.style.left = newLeft + 'px';
       win.el.style.top  = newTop  + 'px';
       return;

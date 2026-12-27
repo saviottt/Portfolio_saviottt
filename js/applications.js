@@ -7,12 +7,12 @@
 
 // ─── App window size configs ─────────────────────────────────────────────────
 window.APP_CONFIGS = {
-  finder:   { title: 'Finder',   width: 820, height: 560 },
+  finder:   { title: 'Files',    width: 820, height: 560 },
   about:    { title: 'About Me', width: 680, height: 620 },
   projects: { title: 'Projects', width: 760, height: 640 },
   terminal: { title: 'Terminal', width: 700, height: 460 },
   vscode:   { title: 'Visual Studio Code', width: 900, height: 600 },
-  safari:   { title: 'Safari',   width: 820, height: 580 },
+  safari:   { title: 'Browser',  width: 820, height: 580 },
   resume:   { title: 'Resume.pdf', width: 780, height: 720 },
   contact:  { title: 'Contact',  width: 540, height: 480 },
   github:   { title: 'GitHub',   width: 500, height: 400 },
@@ -74,7 +74,7 @@ function renderFinder(el, winId) {
           </div>
           <div class="finder-sidebar-section">
             <div class="finder-sidebar-label">Locations</div>
-            <div class="finder-sidebar-item" data-loc="mac"><span class="fi-icon">💻</span> Savio's Mac</div>
+            <div class="finder-sidebar-item" data-loc="mac"><span class="fi-icon">🐧</span> Savio's PC</div>
             <div class="finder-sidebar-item" data-loc="github"><span class="fi-icon">🌐</span> GitHub</div>
           </div>
         </div>
@@ -776,7 +776,7 @@ function renderSafari(el, winId) {
       if (body) {
         body.style.opacity = '0.3';
         setTimeout(() => { body.style.opacity = '1'; }, 250);
-        window.Notifications?.push('Safari', 'Page reloaded', '↻');
+        window.Notifications?.push('Browser', 'Page reloaded', '↻');
       }
     });
 
@@ -784,7 +784,7 @@ function renderSafari(el, winId) {
     el.querySelector(`#${winId}-safari-share`)?.addEventListener('click', () => {
       const url = window.location.href;
       navigator.clipboard?.writeText(url);
-      window.Notifications?.push('Safari', 'Link copied to clipboard!', '🔗');
+      window.Notifications?.push('Browser', 'Link copied to clipboard!', '🔗');
     });
 
     // Address input enter
@@ -798,7 +798,7 @@ function renderSafari(el, winId) {
           if (val.startsWith('http://') || val.startsWith('https://')) {
             window.open(val, '_blank');
           } else {
-            window.Notifications?.push('Safari', `Navigated to ${val}`, '🌐');
+            window.Notifications?.push('Browser', `Navigated to ${val}`, '🌐');
           }
         }
       }
